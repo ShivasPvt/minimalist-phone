@@ -1,0 +1,9 @@
+# Signing key and its password: never commit
+keystore/
+*.jks
+*.keystore
+
+# Build output
+build/
+*.apk
+*.idsig

@@ -1,0 +1,31 @@
+# Ads & tracking
+com.taboola.scoop
+com.heytap.pictorial
+com.nearme.instant.platform
+com.oplus.statistics.rom
+com.facebook.appmanager
+com.facebook.services
+com.facebook.system
+com.redteamobile.roaming
+# Realme stores
+com.heytap.market
+com.nearme.gamecenter
+com.realmecomm.app
+com.realmestore.app
+# Duplicate apps
+com.heytap.browser
+com.heytap.music
+com.coloros.karaoke
+com.oplus.omoji
+com.coloros.childrenspace
+com.coloros.operationManual
+com.coloros.assistantscreen
+com.oppo.quicksearchbox
+# Extras
+com.coloros.video
+com.oplus.themestore
+com.heytap.cloud
+com.microsoft.appmanager
+com.microsoft.deviceintegrationservice
+com.microsoftsdk.crossdeviceservicebroker
+com.google.android.apps.bard
