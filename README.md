@@ -3,11 +3,12 @@
 Turn an Android phone into a quiet, minimal, privacy-tight device. Built and tested on a
 Realme Narzo (Realme UI, Android 16).
 
-Three parts:
+Four parts:
 
 1. **Minimal launcher**: a black, text-only home screen that asks for **zero permissions**.
-2. **Debloat**: removes Realme ads, tracking and duplicate apps over adb. Every removal can be undone.
-3. **Security checklist**: phone settings to apply by hand.
+2. **Dot Clock lock screen**: a dot-matrix live wallpaper, built into the same app.
+3. **Debloat**: removes Realme ads, tracking and duplicate apps over adb. Every removal can be undone.
+4. **Security checklist**: phone settings to apply by hand.
 
 ---
 
@@ -58,7 +59,36 @@ If the install fails with `INSTALL_FAILED_VERIFICATION_FAILURE`, keep the phone 
 
 ---
 
-## 2. Debloat (Realme)
+## 2. Dot Clock lock screen
+
+A live wallpaper (`DotClockWallpaper`) that draws:
+
+- A large dot-matrix clock on an LED-style grid. Lit dots glow softly, unlit dots stay faintly visible, and the colon is red.
+- A faint full-screen dot grid lined up with the clock, with a vignette at the edges.
+- The date and a 20-dot battery bar with the percentage. One dot turns red while charging, and the bar turns red at 20% or below.
+
+It follows your 12- or 24-hour setting. It redraws once a minute, only while it is visible.
+It needs no permissions: battery level comes from the battery broadcast, which any app can read.
+The glyphs are an original 5x7 design.
+
+To open the preview, then tap **Apply to → Lock screen**:
+
+```powershell
+adb shell am start -a android.service.wallpaper.CHANGE_LIVE_WALLPAPER --ecn android.service.wallpaper.extra.LIVE_WALLPAPER_COMPONENT com.minimal.launcher/.DotClockWallpaper
+```
+
+On Realme, hide the system's lock-screen clock and notification cards so they don't cover it:
+
+```powershell
+adb shell settings put system keyguard_style_clock_enabled 0
+adb shell settings put secure lock_screen_show_notifications 0
+```
+
+Set either value back to `1` to undo it.
+
+---
+
+## 3. Debloat (Realme)
 
 `debloat/removed-packages.txt` lists the packages, grouped as ads & tracking, Realme stores, duplicate
 apps and extras. They are removed with:
@@ -85,6 +115,6 @@ Review the list before running it on another phone. Don't remove packages you do
 
 ---
 
-## 3. Security checklist
+## 4. Security checklist
 
 See [SECURITY-CHECKLIST.md](SECURITY-CHECKLIST.md).
