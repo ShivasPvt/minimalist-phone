@@ -61,15 +61,18 @@ If the install fails with `INSTALL_FAILED_VERIFICATION_FAILURE`, keep the phone 
 
 ## 2. Dot Clock lock screen
 
-A live wallpaper (`DotClockWallpaper`) that draws:
+A live wallpaper (`DotClockWallpaper`) with a "stacked" layout:
 
-- A large dot-matrix clock on an LED-style grid. Lit dots glow softly, unlit dots stay faintly visible, and the colon is red.
-- A faint full-screen dot grid lined up with the clock, with a vignette at the edges.
-- The date and a 20-dot battery bar with the percentage. One dot turns red while charging, and the bar turns red at 20% or below.
+- Huge dot-matrix hours above minutes, left-aligned on an LED-style grid. Lit dots glow softly, and unlit dots stay faintly visible.
+- A faint full-screen dot grid on the same pitch, with a vignette at the edges.
+- The date and a status line (battery, charging, next alarm within 24 h) in a thin monospace font.
+- One red accent dot, brighter while charging or at 20% battery or below.
+- A soft circular reveal when the screen wakes.
 
-It follows your 12- or 24-hour setting. It redraws once a minute, only while it is visible.
-It needs no permissions: battery level comes from the battery broadcast, which any app can read.
-The glyphs are an original 5x7 design.
+It follows your 12- or 24-hour setting. It redraws once a minute, only while it is visible. Each minute's
+frame is cached, so the wake animation only copies a bitmap. It needs no permissions: the battery and the
+next alarm come from public broadcasts and `AlarmManager.getNextAlarmClock()`. The digits are an original
+5x7 design.
 
 To open the preview, then tap **Apply to → Lock screen**:
 
